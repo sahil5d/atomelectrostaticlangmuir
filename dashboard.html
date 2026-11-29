@@ -5,42 +5,56 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Electrostatic Atom (building on Langmuir)</title>
-  <!-- KaTeX formula rendering system (same engine used in Antigravity & Gemini chats) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
     onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}] });"></script>
   <style>
     :root {
-      --gray-50: #f6f7f9;
-      --gray-100: #eef0f5;
-      --gray-150: #e3e7ef;
-      --gray-200: #d5dbe6;
-      --gray-300: #bcc5d4;
-      --gray-500: #646e82;
-      --gray-600: #485162;
-      --gray-700: #343b48;
-      --gray-800: #232832;
-      --gray-900: #15181f;
-
       --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
       --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --dash-gray-50: #f6f7f9;
+      --dash-gray-100: #eef0f5;
+      --dash-gray-150: #e3e7ef;
+      --dash-gray-200: #d5dbe6;
+      --dash-gray-300: #bcc5d4;
+      --dash-gray-500: #646e82;
+      --dash-gray-600: #485162;
+      --dash-gray-700: #343b48;
+      --dash-gray-800: #232832;
+      --dash-gray-900: #15181f;
     }
 
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
-    body {
-      margin: 0;
-      padding: 40px 48px 64px;
-      background: var(--gray-50);
-      color: var(--gray-900);
+    html,
+    body.dashboard-page {
+      height: auto;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
+      background: var(--dash-gray-50);
+      color: var(--dash-gray-900);
       font-family: var(--font-sans);
       font-size: 13.5px;
       line-height: 1.55;
+      letter-spacing: -0.006em;
+    }
+
+    body.dashboard-page {
+      padding: 40px 48px 64px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
     .container {
@@ -50,7 +64,7 @@
 
     .header-bar {
       display: block;
-      border-bottom: 2px solid var(--gray-700);
+      border-bottom: 2px solid var(--dash-gray-700);
       padding-bottom: 12px;
       margin-bottom: 22px;
     }
@@ -61,13 +75,13 @@
       font-weight: 700;
       letter-spacing: -0.025em;
       margin: 0;
-      color: var(--gray-900);
+      color: var(--dash-gray-900);
     }
 
     .header-meta {
       font-family: var(--font-sans);
       font-size: 13px;
-      color: var(--gray-600);
+      color: var(--dash-gray-600);
       margin-top: 4px;
     }
 
@@ -76,14 +90,13 @@
       font-size: 13.5px;
       font-weight: 700;
       margin: 28px 0 12px 0;
-      color: var(--gray-700);
+      color: var(--dash-gray-700);
       letter-spacing: -0.01em;
     }
 
-    /* Top Energy Specification Card */
     .formula-card {
       background: #ffffff;
-      border: 1px solid var(--gray-200);
+      border: 1px solid var(--dash-gray-200);
       border-radius: 4px;
       margin-bottom: 22px;
       box-shadow: 0 2px 6px rgba(15, 18, 24, 0.04);
@@ -91,9 +104,9 @@
     }
 
     .master-equation {
-      background: var(--gray-50);
-      border-bottom: 1px solid var(--gray-200);
-      padding: 18px 24px 14px;
+      background: var(--dash-gray-50);
+      border-bottom: 1px solid var(--dash-gray-200);
+      padding: 22px 28px 18px;
       text-align: center;
       overflow-x: auto;
     }
@@ -102,40 +115,31 @@
       font-family: var(--font-sans);
       font-size: 11px;
       font-weight: 700;
-      color: var(--gray-600);
+      color: var(--dash-gray-600);
       letter-spacing: 0.02em;
-      margin-bottom: 6px;
+      margin-bottom: 12px;
     }
 
     .spec-grid {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-    }
-
-    .spec-col:first-child {
-      border-right: 1px solid var(--gray-200);
-    }
-
-    .spec-col-header {
-      background: var(--gray-100);
-      border-bottom: 1px solid var(--gray-200);
-      padding: 7px 18px;
-      font-family: var(--font-sans);
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--gray-700);
+      grid-template-columns: 1fr 1fr;
     }
 
     .spec-row {
       display: grid;
-      grid-template-columns: 150px 1fr;
+      grid-template-columns: 156px 1fr;
       align-items: center;
-      padding: 8px 18px;
-      border-bottom: 1px solid var(--gray-150);
-      min-height: 50px;
+      gap: 12px;
+      padding: 13px 22px;
+      border-bottom: 1px solid var(--dash-gray-150);
+      min-height: 58px;
     }
 
-    .spec-row:last-child {
+    .spec-row:nth-child(odd) {
+      border-right: 1px solid var(--dash-gray-200);
+    }
+
+    .spec-row:nth-last-child(-n + 2) {
       border-bottom: none;
     }
 
@@ -143,31 +147,30 @@
       font-family: var(--font-sans);
       font-size: 12px;
       font-weight: 600;
-      color: var(--gray-800);
-      padding-right: 12px;
+      color: var(--dash-gray-800);
+      line-height: 1.35;
     }
 
     .spec-name-sub {
       display: block;
       font-size: 10.5px;
       font-weight: 400;
-      color: var(--gray-500);
-      margin-top: 1px;
+      color: var(--dash-gray-500);
+      margin-top: 2px;
     }
 
     .spec-math {
       overflow-x: auto;
       font-size: 13px;
-      color: var(--gray-900);
+      color: var(--dash-gray-900);
     }
 
     .katex-display {
-      margin: 0.25em 0 !important;
+      margin: 0.65em 0 !important;
       overflow-x: auto;
       overflow-y: hidden;
     }
 
-    /* Summary Strip */
     .summary-strip {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -177,14 +180,14 @@
 
     .summary-item {
       background: #ffffff;
-      border: 1px solid var(--gray-200);
+      border: 1px solid var(--dash-gray-200);
       border-radius: 4px;
       padding: 11px 15px;
     }
 
     .summary-label {
       font-size: 11px;
-      color: var(--gray-500);
+      color: var(--dash-gray-500);
       font-weight: 500;
       margin-bottom: 3px;
     }
@@ -193,14 +196,13 @@
       font-family: var(--font-mono);
       font-size: 14px;
       font-weight: 700;
-      color: var(--gray-900);
+      color: var(--dash-gray-900);
       font-variant-numeric: tabular-nums;
     }
 
-    /* Separate Element Cards for Clear Visual Breaks Between Z = 1..6 */
     .element-section {
       background: #ffffff;
-      border: 1px solid var(--gray-200);
+      border: 1px solid var(--dash-gray-200);
       border-radius: 4px;
       margin-bottom: 16px;
       overflow: hidden;
@@ -211,8 +213,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: var(--gray-100);
-      border-bottom: 1px solid var(--gray-200);
+      background: var(--dash-gray-100);
+      border-bottom: 1px solid var(--dash-gray-200);
       padding: 9px 14px;
     }
 
@@ -220,20 +222,20 @@
       font-family: var(--font-sans);
       font-size: 12.5px;
       font-weight: 700;
-      color: var(--gray-900);
+      color: var(--dash-gray-900);
       letter-spacing: -0.01em;
       display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    /* Dark gray Z= pill */
     .element-z-pill {
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
-      background: var(--gray-600);
-      color: #ffffff;
+      background: var(--dash-gray-200);
+      color: var(--dash-gray-800);
+      border: 1px solid var(--dash-gray-300);
       padding: 2px 7px;
       border-radius: 2px;
     }
@@ -241,17 +243,25 @@
     .element-meta {
       font-family: var(--font-mono);
       font-size: 11px;
-      color: var(--gray-600);
+      color: var(--dash-gray-600);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     table {
       border-collapse: collapse;
       width: 100%;
+      min-width: 780px;
       background: #ffffff;
     }
 
-    th, td {
-      border-bottom: 1px solid var(--gray-150);
+    th,
+    td {
+      border-bottom: 1px solid var(--dash-gray-150);
       padding: 8px 12px;
       text-align: right;
     }
@@ -264,10 +274,10 @@
       font-family: var(--font-sans);
       font-size: 11px;
       letter-spacing: -0.005em;
-      background: var(--gray-50);
-      color: var(--gray-600);
+      background: var(--dash-gray-50);
+      color: var(--dash-gray-600);
       font-weight: 700;
-      border-bottom: 1px solid var(--gray-200);
+      border-bottom: 1px solid var(--dash-gray-200);
       padding: 6px 12px;
     }
 
@@ -275,27 +285,29 @@
       font-family: var(--font-mono);
       font-size: 12px;
       font-variant-numeric: tabular-nums;
-      color: var(--gray-800);
+      color: var(--dash-gray-800);
     }
 
-    td:first-child, th:first-child {
+    td:first-child,
+    th:first-child {
       font-family: var(--font-sans);
       text-align: left;
-      color: var(--gray-900);
+      color: var(--dash-gray-900);
       font-weight: 600;
       width: 190px;
     }
 
-    td.shell-n-col, th.shell-n-col {
-      background: rgba(238, 240, 245, 0.55);
+    td.shell-n-col,
+    th.shell-n-col {
       font-weight: 700;
-      color: var(--gray-900);
+      color: var(--dash-gray-900);
     }
 
-    td.geom-col, th.geom-col {
+    td.geom-col,
+    th.geom-col {
       font-family: var(--font-sans);
       text-align: left;
-      color: var(--gray-600);
+      color: var(--dash-gray-600);
       font-size: 11.5px;
       width: 240px;
     }
@@ -306,31 +318,53 @@
 
     tr.neutral-row td {
       font-weight: 700;
-      color: var(--gray-900);
+      color: var(--dash-gray-900);
     }
 
     .badge-err {
       display: inline-block;
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 2px;
-      background: var(--gray-100);
-      border: 1px solid var(--gray-200);
-      color: var(--gray-900);
+      background: var(--dash-gray-700);
+      border: 1px solid var(--dash-gray-800);
+      color: #ffffff;
       font-weight: 600;
       font-size: 11.5px;
     }
 
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
+    @media (max-width: 860px) {
+      body.dashboard-page {
+        padding: 32px 14px 44px;
+      }
+      .spec-grid {
+        grid-template-columns: 1fr;
+      }
+      .spec-row {
+        grid-template-columns: 124px 1fr;
+        padding: 10px 14px;
+        border-right: none !important;
+        border-bottom: 1px solid var(--dash-gray-150) !important;
+      }
+      .spec-row:last-child {
+        border-bottom: none !important;
+      }
+      .summary-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .element-header {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
     }
 
     @media print {
-      body {
+      body.dashboard-page {
         padding: 0;
         background: #ffffff;
       }
-      .formula-card, .element-section, .summary-item {
+      .formula-card,
+      .element-section,
+      .summary-item {
         box-shadow: none;
         break-inside: avoid;
       }
@@ -346,69 +380,40 @@
   </script>
 </head>
 
-<body>
+<body class="dashboard-page">
   <div class="container">
     <div class="header-bar">
       <h1>Electrostatic Atom (building on Langmuir)</h1>
-      <div class="header-meta">First 6 Elements (H, He, Li, Be, B, C) &middot; 3D Static Relaxation (\(\mathbf{F}_k = -\nabla_{\mathbf{r}_k} E = \mathbf{0}\)) &middot; Zero Per-Element Parameters</div>
+      <div class="header-meta">First 6 Elements (H, He, Li, Be, B, C) &middot; 3D Static Relaxation (\(\mathbf{F}_k = -\nabla_{\mathbf{r}_k} E = \mathbf{0}\))</div>
     </div>
 
-    <!-- Master Energy Formula & Two-Column Specification Table -->
+    <!-- 1 Master Formula & 0 Helper Functions -->
     <div class="formula-card">
       <div class="master-equation">
-        <div class="master-equation-label">Master Electrostatic Energy Expression</div>
-        $$E = \overbrace{\sum_{1 \le i < j \le N} \frac{k_e e^2}{d_{ij}}\left(1 + f_{1,ij}\right)}^{\text{Pairwise Repulsion}} \;+\; \overbrace{\sum_{i=1}^{N} \mu c^2\left(\sqrt{1 + \frac{2 U_{0,i}}{\mu c^2}} - 1\right)}^{\text{Nuclear Binding}} \;+\; \overbrace{\sum_{i=1}^{N} \frac{\left(f_i^2 - 1\right)(k_e e^2)^2}{2 \alpha^2 \mu c^2 r_i^2}}^{\text{Shell Exclusion}}$$
+        <div class="master-equation-label">Universal All-Particle Energy Expression (1 Master Formula &middot; 0 Helper Functions)</div>
+        $$E = \sum_{1 \le a < b \le M} \mu_{ab} c^2\left(\sqrt{1 + \frac{2 U_{ab}}{\mu_{ab} c^2}} - 1\right)$$
+        $$U_{ab} = \begin{cases}
+          \displaystyle \overbrace{\frac{k_e\, q_a q_b}{d_{ab}}}^{\text{Coulomb Repulsion}} \;\; \overbrace{\left[1 + \frac{3}{16}\left(\frac{2 - \cos^2(\theta_{ab}/2)}{\sqrt{n_a\, n_b}} - 1 - \frac{(n_a - n_b)^2}{2}\right)\right]}^{\text{Angular \& Shell Screening}} & \quad \text{if } q_a q_b > 0 \\[18pt]
+          \displaystyle \underbrace{\frac{k_e\, q_a q_b}{d_{ab}}}_{\text{Coulomb Attraction}} \;+\; \underbrace{\frac{n_a^2 (k_e e^2)^2}{2 \alpha^2 \mu_{ab} c^2 d_{ab}^2}}_{\text{Langmuir Repulsion}} & \quad \text{if } q_a q_b < 0
+        \end{cases}$$
       </div>
 
       <div class="spec-grid">
-        <!-- Left Column: Helper Functions (f_1..f_4 and f_i) -->
-        <div class="spec-col">
-          <div class="spec-col-header">Helper Functions (\(f_{1,ij} \dots f_{4,ij}\) and Single-Electron \(f_i\))</div>
-          <div class="spec-row">
-            <div class="spec-name">Pair Coupling<span class="spec-name-sub">Pairwise \(f_{1,ij}\)</span></div>
-            <div class="spec-math">\(\displaystyle f_{1,ij} = \frac{3}{16}\!\left[\frac{f_{4,ij}(2 - f_{3,ij})}{\sqrt{f_i\, f_j}} - \frac{1 + f_{4,ij}}{2}\right] + \frac{1}{4}(1 - f_{4,ij})(1 - 2 f_{3,ij})\)</div>
-          </div>
-          <div class="spec-row">
-            <div class="spec-name">Radial Step<span class="spec-name-sub">Pairwise \(f_{2,ij}\)</span></div>
-            <div class="spec-math">\(\displaystyle f_{2,ij} = \frac{r_i^4}{r_i^4 + r_j^4}\)</div>
-          </div>
-          <div class="spec-row">
-            <div class="spec-name">Angular Overlap<span class="spec-name-sub">Pairwise \(f_{3,ij}\)</span></div>
-            <div class="spec-math">\(\displaystyle f_{3,ij} = \frac{1 + \hat{\mathbf{r}}_i \cdot \hat{\mathbf{r}}_j}{2} = \cos^2\!\left(\frac{\theta_{ij}}{2}\right)\)</div>
-          </div>
-          <div class="spec-row">
-            <div class="spec-name">Co-Shell Symmetry<span class="spec-name-sub">Pairwise \(f_{4,ij}\)</span></div>
-            <div class="spec-math">\(\displaystyle f_{4,ij} = 4\, f_{2,ij}\left(1 - f_{2,ij}\right)\)</div>
-          </div>
-          <div class="spec-row">
-            <div class="spec-name">Shell Factor<span class="spec-name-sub">Single-Electron \(f_i\)</span></div>
-            <div class="spec-math">\(\displaystyle f_i = 1 + \tanh\!\left(2 \sum_{j \ne i} f_{2,ij}\, f_{3,ij}\right)\)</div>
-          </div>
+        <div class="spec-row">
+          <div class="spec-name">Emergent Shell \(n_a\)<span class="spec-name-sub">Quantizes to \(1, 2\) at \(\mathbf{F}_a = \mathbf{0}\)</span></div>
+          <div class="spec-math">\(\displaystyle n_a = 1 + \tanh\!\left(2 \sum_{c \ne a} \frac{r_a^4}{r_a^4 + r_c^4}\cos^2\!\left(\frac{\theta_{ac}}{2}\right)\right)\)</div>
         </div>
-
-        <!-- Right Column: Physical Potentials & Definitions -->
-        <div class="spec-col">
-          <div class="spec-col-header">Physical Potentials &amp; Supporting Definitions</div>
-          <div class="spec-row">
-            <div class="spec-name">Baseline Potential<span class="spec-name-sub">Coulomb + Langmuir</span></div>
-            <div class="spec-math">\(\displaystyle U_{0,i} = -\frac{Z k_e e^2}{r_i} + \frac{(k_e e^2)^2}{2 \alpha^2 \mu c^2 r_i^2}\)</div>
-          </div>
-          <div class="spec-row">
-            <div class="spec-name">Self-Energy Fixed Pt.<span class="spec-name-sub">Quadratic \(U_{k+1} = U_k\)</span></div>
-            <div class="spec-math">\(\displaystyle U_{k+1} = U_{0,i} - \frac{U_k^2}{2 \mu c^2} \;\Longrightarrow\; U_i = \mu c^2\!\left(\sqrt{1 + \frac{2 U_{0,i}}{\mu c^2}} - 1\right)\)</div>
-          </div>
-          <div class="spec-row">
-            <div class="spec-name">Reduced Mass<span class="spec-name-sub">Two-Body \(\mu\)</span></div>
-            <div class="spec-math">\(\displaystyle \mu = \frac{m_e m_{\text{nuc}}}{m_e + m_{\text{nuc}}}, \qquad m_{\text{nuc}} = A\, m_p\)</div>
-          </div>
-          <div class="spec-row">
-            <div class="spec-name">3D Displacements<span class="spec-name-sub">Translation-Invariant</span></div>
-            <div class="spec-math">\(\displaystyle r_i = |\mathbf{r}_i - \mathbf{r}_{\text{nuc}}|, \quad \hat{\mathbf{r}}_i = \frac{\mathbf{r}_i - \mathbf{r}_{\text{nuc}}}{r_i}, \quad d_{ij} = |\mathbf{r}_i - \mathbf{r}_j|\)</div>
-          </div>
-          <div class="spec-row">
-            <div class="spec-name">Emergent Shells<span class="spec-name-sub">At \(\mathbf{F}_k = -\nabla_{\mathbf{r}_k} E = \mathbf{0}\)</span></div>
-            <div class="spec-math">\(\displaystyle n_i = f_i \;\longrightarrow\; \mathbf{1.000}\;\text{(inner)},\quad \mathbf{2.000}\;\text{(outer)}\)</div>
-          </div>
+        <div class="spec-row">
+          <div class="spec-name">Self-Energy Fixed Pt.<span class="spec-name-sub">Quadratic \(E_{k+1} = E_k\)</span></div>
+          <div class="spec-math">\(\displaystyle E_{ab,k+1} = U_{ab} - \frac{E_{ab,k}^2}{2 \mu_{ab} c^2} \;\Longrightarrow\; \mu_{ab} c^2\!\left(\sqrt{1 + \frac{2 U_{ab}}{\mu_{ab} c^2}} - 1\right)\)</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-name">Pair Geometry \(d_{ab}\)<span class="spec-name-sub">Euclidean Distance &amp; Angle</span></div>
+          <div class="spec-math">\(\displaystyle d_{ab} = |\mathbf{r}_a - \mathbf{r}_b|, \qquad \cos\theta_{ab} = \hat{\mathbf{r}}_a \cdot \hat{\mathbf{r}}_b\)</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-name">Reduced Mass \(\mu_{ab}\)<span class="spec-name-sub">Two-Body Pair Inertia</span></div>
+          <div class="spec-math">\(\displaystyle \mu_{ab} = \frac{m_a m_b}{m_a + m_b}\)</div>
         </div>
       </div>
     </div>
@@ -421,7 +426,7 @@
 
   <script>
     // =========================================================================
-    // Self-Contained Physical Constants (Z = 1..6)
+    // 1. Physical Constants, Experimental Energies & de Vries Alpha Solver
     // =========================================================================
     const M_PROT = 1.67262192369e-27;
     const M_ELEC = 9.1093837015e-31;
@@ -431,32 +436,41 @@
     const KE_COULOMB = 8.9875517923e9;
     const KEE = KE_COULOMB * E_CHARGE * E_CHARGE;
     const JOULE_TO_EV = 1.0 / E_CHARGE;
-    const ALPHA_CONST = 0.007297352568173992;
 
     const NUCLEON_COUNT = [null, 1, 4, 7, 9, 11, 12];
     const ELEMENT_SYMBOLS = [null, "H", "He", "Li", "Be", "B", "C"];
     const ELEMENT_NAMES = [null, "Hydrogen", "Helium", "Lithium", "Beryllium", "Boron", "Carbon"];
-    const ELEMENT_CONFIGS = [
-      null,
-      "1e in n=1 Shell",
-      "2e Antipodal Pair in n=1 Shell",
-      "2e (n=1) + 1e Valence (n=2)",
-      "2e (n=1) + 2e Linear Pair (n=2)",
-      "2e (n=1) + 3e Trigonal Planar (n=2)",
-      "2e (n=1) + 4e Regular Tetrahedron (n=2)",
-    ];
 
     const ELEMENT_ENERGIES_EV = [
       null,
-      [null, -13.598434],
+      [null, -13.598434, -14.35],
       [null, -54.41776, -79.00515],
       [null, -122.454, -198.094, -203.486],
-      [null, -217.719, -371.610, -389.820, -399.149],
-      [null, -340.226, -599.600, -637.530, -662.680, -670.981],
-      [null, -489.993, -882.080, -946.570, -994.460, -1018.840, -1030.108],
+      [null, -217.719, -371.61, -389.82, -399.149],
+      [null, -340.226, -599.60, -637.53, -662.68, -670.981],
+      [null, -489.993, -882.08, -946.57, -994.46, -1018.84, -1030.108],
     ];
 
-    const BOHR_X = KEE / (ALPHA_CONST * ALPHA_CONST * M_ELEC * C_SQ);
+    function calcDeVriesGammaSq(invAlpha, terms = 12) {
+      let gamma = 1.0;
+      const tau = 2.0 * Math.PI;
+      for (let i = terms; i >= 0; i--) {
+        gamma = 1.0 + (1.0 / (invAlpha * Math.pow(tau, i))) * gamma;
+      }
+      return gamma * gamma;
+    }
+
+    function solveDeVriesAlpha(iterations = 15) {
+      const gaussianAnsatz = Math.exp((Math.PI * Math.PI) / 2.0);
+      let invAlpha = gaussianAnsatz;
+      for (let i = 0; i < iterations; i++) {
+        invAlpha = gaussianAnsatz / calcDeVriesGammaSq(invAlpha);
+      }
+      return 1.0 / invAlpha;
+    }
+
+    const ALPHA_DV = solveDeVriesAlpha(15);
+    const BOHR_X = KEE / (ALPHA_DV * ALPHA_DV * M_ELEC * C_SQ);
     const HARTREE_EV = (KEE / BOHR_X) * JOULE_TO_EV;
 
     function getReducedMass(m1, m2) {
@@ -464,13 +478,14 @@
     }
 
     function getNuclearMass(Z) {
-      return (NUCLEON_COUNT[Z] || 2 * Z) * M_PROT;
+      const A = NUCLEON_COUNT[Z] || 2 * Z;
+      return A * M_PROT;
     }
 
     // =========================================================================
-    // Self-Contained 3D Electrostatic Atom Solver (Translation-Invariant, Clamp-Free)
+    // 2. Universal All-Particle Energy & Force Evaluation (Z = 1..6)
     // =========================================================================
-    function evaluateAtomState(Z, posAu, nucPosAu = [0.0, 0.0, 0.0]) {
+    function evaluateAtomState(Z, posAu) {
       const mNuke = getNuclearMass(Z);
       const mu = getReducedMass(M_ELEC, mNuke);
       const muFactor = mu / M_ELEC;
@@ -482,9 +497,7 @@
       const rhat = new Array(N);
 
       for (let i = 0; i < N; i++) {
-        const dx = posAu[i][0] - nucPosAu[0];
-        const dy = posAu[i][1] - nucPosAu[1];
-        const dz = posAu[i][2] - nucPosAu[2];
+        const [dx, dy, dz] = posAu[i];
         const ri2 = Math.max(1e-10, dx * dx + dy * dy + dz * dz);
         const ri = Math.sqrt(ri2);
         r[i] = ri;
@@ -493,52 +506,53 @@
         rhat[i] = [dx / ri, dy / ri, dz / ri];
       }
 
-      const n = new Array(N).fill(1.0);
+      const s = new Array(N).fill(0.0);
       const f3 = Array.from({ length: N }, () => new Array(N).fill(0.0));
-      const f2 = Array.from({ length: N }, () => new Array(N).fill(0.0));
+      const f2_1 = Array.from({ length: N }, () => new Array(N).fill(0.0));
 
       for (let i = 0; i < N; i++) {
-        let sumS = 0.0;
+        const ri4 = r4[i];
         for (let j = 0; j < N; j++) {
           if (i === j) continue;
-          f2[i][j] = r4[i] / (r4[i] + r4[j]);
+          f2_1[i][j] = ri4 / (ri4 + r4[j]);
           const dotHat =
             rhat[i][0] * rhat[j][0] +
             rhat[i][1] * rhat[j][1] +
             rhat[i][2] * rhat[j][2];
           const f3IJ = 0.5 * (1.0 + dotHat);
           f3[i][j] = f3IJ;
-          sumS += f2[i][j] * f3IJ;
+          s[i] += f2_1[i][j] * f3IJ;
         }
-        // Smooth clamp-free saturation: f_{2,i} = 1 + tanh(2 * sum_{j != i} f_{2,ij} f_{3,ij})
-        n[i] = 1.0 + Math.tanh(2.0 * sumS);
       }
 
-      // Pure 2-body electron-nucleus potential U_{0,i} = -Z / r_i + 1 / (2 r_i^2)
+      const n = s.map((si) => 1.0 + Math.tanh(2.0 * si));
+      const alphaSq = ALPHA_DV * ALPHA_DV;
+
       let eNuclHa = 0.0;
-      const alphaSq = ALPHA_CONST * ALPHA_CONST;
       for (let i = 0; i < N; i++) {
-        const u0 = -Z / r[i] + 1.0 / (2.0 * r2[i]);
-        const f0 = Math.sqrt(Math.max(1e-12, 1.0 + 2.0 * alphaSq * u0));
+        const uAB = -Z / r[i] + (n[i] * n[i]) / (2.0 * r2[i]);
+        const f0 = Math.sqrt(Math.max(1e-12, 1.0 + 2.0 * alphaSq * uAB));
         eNuclHa += (f0 - 1.0) / alphaSq;
       }
 
-      // Multi-electron Pauli exclusion + true Euclidean pairwise interaction d_{ij} = |r_i - r_j|
       let ePairHa = 0.0;
+      const muEE = 0.5;
+      const chargeRatio = Math.min(1.0, Z / Math.max(1.0, N));
       for (let i = 0; i < N; i++) {
-        ePairHa += (n[i] * n[i] - 1.0) / (2.0 * r2[i]);
         for (let j = i + 1; j < N; j++) {
           const dx = posAu[i][0] - posAu[j][0];
           const dy = posAu[i][1] - posAu[j][1];
           const dz = posAu[i][2] - posAu[j][2];
           const dij = Math.sqrt(Math.max(1e-10, dx * dx + dy * dy + dz * dz));
-          const cIJ = 4.0 * f2[i][j] * (1.0 - f2[i][j]);
           const f3IJ = f3[i][j];
+          const dn = n[i] - n[j];
           const f1IJ =
+            chargeRatio *
             (3.0 / 16.0) *
-              ((cIJ * (2.0 - f3IJ)) / Math.sqrt(n[i] * n[j]) - 0.5 * (1.0 + cIJ)) +
-            0.25 * (1.0 - cIJ) * (1.0 - 2.0 * f3IJ);
-          ePairHa += (1.0 + f1IJ) / dij;
+            ((2.0 - f3IJ) / Math.sqrt(n[i] * n[j]) - 1.0 - 0.5 * dn * dn);
+          const uAB = (1.0 + f1IJ) / dij;
+          const f0EE = Math.sqrt(Math.max(1e-12, 1.0 + (2.0 * alphaSq * uAB) / muEE));
+          ePairHa += muEE * ((f0EE - 1.0) / alphaSq);
         }
       }
 
@@ -548,22 +562,22 @@
         energyEv: totalHa * HARTREE_EV,
         r,
         n,
-        q: n.map((ni) => Math.max(0.0, 2.0 - ni)),
       };
     }
 
-    function computeAtomForces(Z, posAu, nucPosAu = [0.0, 0.0, 0.0]) {
+    function computeAtomForces(Z, posAu) {
       const N = posAu.length;
       const eps = 1e-6;
-      const state0 = evaluateAtomState(Z, posAu, nucPosAu);
+      const state0 = evaluateAtomState(Z, posAu);
       const forces = Array.from({ length: N }, () => [0.0, 0.0, 0.0]);
+
       for (let i = 0; i < N; i++) {
         for (let d = 0; d < 3; d++) {
           const orig = posAu[i][d];
           posAu[i][d] = orig + eps;
-          const ePlus = evaluateAtomState(Z, posAu, nucPosAu).energyHa;
+          const ePlus = evaluateAtomState(Z, posAu).energyHa;
           posAu[i][d] = orig - eps;
-          const eMinus = evaluateAtomState(Z, posAu, nucPosAu).energyHa;
+          const eMinus = evaluateAtomState(Z, posAu).energyHa;
           posAu[i][d] = orig;
           forces[i][d] = -(ePlus - eMinus) / (2.0 * eps);
         }
@@ -571,6 +585,9 @@
       return { state: state0, forces };
     }
 
+    // =========================================================================
+    // 3. 3D Drop Generator & Ground-State Relaxation Solver
+    // =========================================================================
     function createSeededRandom(seed = 16) {
       let a = seed >>> 0;
       return function () {
@@ -585,14 +602,13 @@
       const rng = createSeededRandom(seed);
       const pos = [];
       const goldenAngle = Math.PI * (1.0 + Math.sqrt(5.0));
-
       for (let i = 0; i < Ne; i++) {
         const phi = Math.acos(1.0 - (2.0 * (i + 0.5)) / Ne);
         const theta = goldenAngle * i;
-        const rad = rBase * (0.85 + 0.12 * i);
-        const jx = (rng() - 0.5) * 0.1 * rad;
-        const jy = (rng() - 0.5) * 0.1 * rad;
-        const jz = (rng() - 0.5) * 0.1 * rad;
+        const rad = rBase * (0.92 + 0.04 * i);
+        const jx = (rng() - 0.5) * 0.08 * rad;
+        const jy = (rng() - 0.5) * 0.08 * rad;
+        const jz = (rng() - 0.5) * 0.08 * rad;
         pos.push([
           rad * Math.sin(phi) * Math.cos(theta) + jx,
           rad * Math.sin(phi) * Math.sin(theta) + jy,
@@ -602,7 +618,7 @@
       return pos;
     }
 
-    function solveAtomGroundState3D(Z, Ne, maxSteps = 280, seed = 16) {
+    function solveAtomGroundState3D(Z, Ne, maxSteps = 240, seed = 16) {
       if (Ne === 1) {
         const pos = [[1.0 / Z, 0.0, 0.0]];
         const { state, forces } = computeAtomForces(Z, pos);
@@ -610,7 +626,7 @@
       }
 
       const rInit = Math.max(0.95, 3.2 / Math.max(1.0, Z - 1.5));
-      const pos = createDroppedPositions(Ne, rInit, seed + Z * 7 + Ne, Z);
+      const pos = createDroppedPositions(Ne, rInit, seed + Z * 7 + Ne);
       const vel = Array.from({ length: Ne }, () => [0.0, 0.0, 0.0]);
 
       for (let step = 0; step < maxSteps; step++) {
@@ -646,11 +662,24 @@
       return { pos, state, forces };
     }
 
-    function describeGeometry(Ne, pos, state) {
+    // =========================================================================
+    // 4. Dashboard Table Renderer (Z = 1..6)
+    // =========================================================================
+    const ELEMENT_CONFIGS_LIGHT = [
+      null,
+      "1e in n=1 Shell",
+      "2e Antipodal Pair in n=1 Shell",
+      "2e (n=1) + 1e Valence (n=2)",
+      "2e (n=1) + 2e Linear Pair (n=2)",
+      "2e (n=1) + 3e Trigonal Planar (n=2)",
+      "2e (n=1) + 4e Regular Tetrahedron (n=2)",
+    ];
+
+    function describeEquilibriumGeometry(Ne, pos, state) {
       if (Ne === 1) return "n=1 Single Electron";
       const outerIndices = [];
       for (let i = 0; i < Ne; i++) {
-        if (state.q[i] <= 0.5) outerIndices.push(i);
+        if (state.n[i] > 1.5) outerIndices.push(i);
       }
       const indices = outerIndices.length >= 2 ? outerIndices : [0, 1];
       if (Ne === 3 && outerIndices.length === 1) {
@@ -675,126 +704,124 @@
       return `${avgDeg.toFixed(1)}\u00b0`;
     }
 
-    // =========================================================================
-    // Render Separate Element Section Cards for Z = 1..6 (21 States)
-    // =========================================================================
-    const elementsContainer = document.getElementById("elements-container");
-    const summaryStrip = document.getElementById("summary-strip");
+    function renderExportDashboard() {
+      const elementsContainer = document.getElementById("elements-container");
+      const summaryStrip = document.getElementById("summary-strip");
+      let sectionsHtml = "";
+      let totalStates = 0;
+      let sumAbsErrPct = 0.0;
+      let maxAbsErrPct = 0.0;
 
-    let sectionsHtml = "";
-    let totalStates = 0;
-    let sumAbsErrPct = 0.0;
-    let maxAbsErrPct = 0.0;
+      for (let Z = 1; Z <= 6; Z++) {
+        let rowsHtml = "";
+        for (let Ne = 1; Ne <= Z; Ne++) {
+          const steps = Ne <= 2 ? 120 : 240;
+          const res = solveAtomGroundState3D(Z, Ne, steps, 16);
+          const st = res.state;
+          const labEv = ELEMENT_ENERGIES_EV[Z][Ne];
+          const diffEv = st.energyEv - labEv;
+          const errPct = (diffEv / Math.abs(labEv)) * 100.0;
 
-    for (let Z = 1; Z <= 6; Z++) {
-      let rowsHtml = "";
-      for (let Ne = 1; Ne <= Z; Ne++) {
-        const res = solveAtomGroundState3D(Z, Ne, 280, 16);
-        const st = res.state;
-        const labEv = ELEMENT_ENERGIES_EV[Z][Ne];
-        const diffEv = st.energyEv - labEv;
-        const errPct = (diffEv / Math.abs(labEv)) * 100.0;
+          totalStates++;
+          sumAbsErrPct += Math.abs(errPct);
+          if (Math.abs(errPct) > maxAbsErrPct) maxAbsErrPct = Math.abs(errPct);
 
-        totalStates++;
-        sumAbsErrPct += Math.abs(errPct);
-        if (Math.abs(errPct) > maxAbsErrPct) maxAbsErrPct = Math.abs(errPct);
-
-        const n1Radii = [];
-        const n1Val = [];
-        const n2Radii = [];
-        const n2Val = [];
-        for (let i = 0; i < Ne; i++) {
-          if (st.q[i] > 0.5) {
-            n1Radii.push(st.r[i]);
-            n1Val.push(st.n[i]);
-          } else {
-            n2Radii.push(st.r[i]);
-            n2Val.push(st.n[i]);
+          const n1Radii = [];
+          const n1Val = [];
+          const n2Radii = [];
+          const n2Val = [];
+          for (let i = 0; i < Ne; i++) {
+            if (st.n[i] < 1.5) {
+              n1Radii.push(st.r[i]);
+              n1Val.push(st.n[i]);
+            } else {
+              n2Radii.push(st.r[i]);
+              n2Val.push(st.n[i]);
+            }
           }
+
+          const avg = (arr) => arr.reduce((a, b) => a + b, 0) / arr.length;
+          const r1Str = n1Radii.length ? `${avg(n1Radii).toFixed(4)} (${n1Radii.length}e)` : "—";
+          const r2Str = n2Radii.length ? `${avg(n2Radii).toFixed(4)} (${n2Radii.length}e)` : "—";
+          const nStr = n2Val.length
+            ? `${avg(n1Val).toFixed(3)} / ${avg(n2Val).toFixed(3)}`
+            : `${avg(n1Val).toFixed(3)}`;
+
+          const charge = Z - Ne;
+          const ionLabel =
+            charge === 0
+              ? `${ELEMENT_SYMBOLS[Z]} (Neutral)`
+              : charge === 1
+              ? `${ELEMENT_SYMBOLS[Z]}<sup>+</sup>`
+              : `${ELEMENT_SYMBOLS[Z]}<sup>${charge}+</sup>`;
+
+          rowsHtml += `<tr class="${Ne === Z ? "neutral-row" : ""}">
+            <td>${ionLabel} <span class="mono" style="color:var(--dash-gray-500);font-weight:400;">(${Ne}e)</span></td>
+            <td>${r1Str}</td>
+            <td>${r2Str}</td>
+            <td class="shell-n-col">${nStr}</td>
+            <td class="geom-col">${describeEquilibriumGeometry(Ne, res.pos, st)}</td>
+            <td>${st.energyEv.toFixed(3)}</td>
+            <td>${labEv.toFixed(3)}</td>
+            <td>${diffEv >= 0 ? "+" : ""}${diffEv.toFixed(3)}</td>
+            <td><span class="badge-err">${errPct >= 0 ? "+" : ""}${errPct.toFixed(3)}%</span></td>
+          </tr>`;
         }
 
-        const avg = (arr) => arr.reduce((a, b) => a + b, 0) / arr.length;
-        const rInStr = n1Radii.length
-          ? `${avg(n1Radii).toFixed(4)} (${n1Radii.length}e)`
-          : "—";
-        const rOutStr = n2Radii.length
-          ? `${avg(n2Radii).toFixed(4)} (${n2Radii.length}e)`
-          : "—";
-        const nStr = n2Val.length
-          ? `${avg(n1Val).toFixed(3)} / ${avg(n2Val).toFixed(3)}`
-          : `${avg(n1Val).toFixed(3)}`;
-
-        const charge = Z - Ne;
-        const ionLabel =
-          charge === 0
-            ? `${ELEMENT_SYMBOLS[Z]} (Neutral)`
-            : charge === 1
-            ? `${ELEMENT_SYMBOLS[Z]}<sup>+</sup>`
-            : `${ELEMENT_SYMBOLS[Z]}<sup>${charge}+</sup>`;
-
-        rowsHtml += `<tr class="${Ne === Z ? "neutral-row" : ""}">
-          <td>${ionLabel} <span class="mono" style="color:var(--gray-500);font-weight:400;">(${Ne}e)</span></td>
-          <td>${rInStr}</td>
-          <td>${rOutStr}</td>
-          <td class="shell-n-col">${nStr}</td>
-          <td class="geom-col">${describeGeometry(Ne, res.pos, st)}</td>
-          <td>${st.energyEv.toFixed(3)}</td>
-          <td>${labEv.toFixed(3)}</td>
-          <td>${diffEv >= 0 ? "+" : ""}${diffEv.toFixed(3)}</td>
-          <td><span class="badge-err">${errPct >= 0 ? "+" : ""}${errPct.toFixed(3)}%</span></td>
-        </tr>`;
+        sectionsHtml += `
+          <div class="element-section">
+            <div class="element-header">
+              <div class="element-title">
+                <span class="element-z-pill">Z = ${Z}</span>
+                <span>${ELEMENT_NAMES[Z]} (${ELEMENT_SYMBOLS[Z]})</span>
+              </div>
+              <div class="element-meta">A = ${NUCLEON_COUNT[Z]} nucleons &nbsp;&middot;&nbsp; ${ELEMENT_CONFIGS_LIGHT[Z]}</div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>State / Ion</th>
+                    <th>r Emergent Shell 1 (a<sub>0</sub>)</th>
+                    <th>r Emergent Shell 2 (a<sub>0</sub>)</th>
+                    <th class="shell-n-col">Emergent Shell n<sub>a</sub></th>
+                    <th class="geom-col">3D Equilibrium Geometry</th>
+                    <th>Model Energy (eV)</th>
+                    <th>Lab Energy (eV)</th>
+                    <th>Diff (eV)</th>
+                    <th>Error</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
       }
 
-      sectionsHtml += `
-        <div class="element-section">
-          <div class="element-header">
-            <div class="element-title">
-              <span class="element-z-pill">Z = ${Z}</span>
-              <span>${ELEMENT_NAMES[Z]} (${ELEMENT_SYMBOLS[Z]})</span>
-            </div>
-            <div class="element-meta">A = ${NUCLEON_COUNT[Z]} nucleons &nbsp;&middot;&nbsp; ${ELEMENT_CONFIGS[Z]}</div>
-          </div>
-          <table>
-            <thead>
-              <tr>
-                <th>State / Ion</th>
-                <th>n=1 Shell r<sub>in</sub> (a<sub>0</sub>)</th>
-                <th>n=2 Shell r<sub>out</sub> (a<sub>0</sub>)</th>
-                <th class="shell-n-col">Emergent Shell n<sub>i</sub> = f<sub>i</sub></th>
-                <th class="geom-col">3D Equilibrium Geometry</th>
-                <th>Model Energy (eV)</th>
-                <th>Lab Energy (eV)</th>
-                <th>Diff (eV)</th>
-                <th>Error</th>
-              </tr>
-            </thead>
-            <tbody>${rowsHtml}</tbody>
-          </table>
+      elementsContainer.innerHTML = sectionsHtml;
+      const meanAbsErr = sumAbsErrPct / totalStates;
+      summaryStrip.innerHTML = `
+        <div class="summary-item">
+          <div class="summary-label">Element Scope (Z = 1..6)</div>
+          <div class="summary-val">H, He, Li, Be, B, C</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">Evaluated States</div>
+          <div class="summary-val">${totalStates} Neutral &amp; Ion States</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">Mean Absolute Error (All 21 States)</div>
+          <div class="summary-val">${meanAbsErr.toFixed(3)}%</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-label">Max Error Across Z = 1..6</div>
+          <div class="summary-val">${maxAbsErrPct.toFixed(3)}%</div>
         </div>
       `;
     }
 
-    elementsContainer.innerHTML = sectionsHtml;
-
-    const meanAbsErr = sumAbsErrPct / totalStates;
-    summaryStrip.innerHTML = `
-      <div class="summary-item">
-        <div class="summary-label">Element Scope (Z = 1..6)</div>
-        <div class="summary-val">H, He, Li, Be, B, C</div>
-      </div>
-      <div class="summary-item">
-        <div class="summary-label">Evaluated States</div>
-        <div class="summary-val">${totalStates} Neutral &amp; Ion States</div>
-      </div>
-      <div class="summary-item">
-        <div class="summary-label">Mean Absolute Error (All 21 States)</div>
-        <div class="summary-val">${meanAbsErr.toFixed(3)}%</div>
-      </div>
-      <div class="summary-item">
-        <div class="summary-label">Max Error Across Z = 1..6</div>
-        <div class="summary-val">${maxAbsErrPct.toFixed(3)}%</div>
-      </div>
-    `;
+    renderExportDashboard();
   </script>
 </body>
 
