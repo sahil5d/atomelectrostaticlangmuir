@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electrostatic Atom (building on Langmuir)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"
+    onload="renderMathInElement(document.body, { delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}] });"></script>
+  <script src="./analytics.js"></script>
+</head>
+<body>
+  <div id="scene-container"></div>
+  <div id="inspector-tooltip" class="inspector-tooltip" hidden></div>
+
+  <!-- Shared Top-Right Navigation HUD -->
+  <nav id="nav-hud" aria-label="Page Navigation">
+    <a class="hud-btn primary" href="./index.html">3D Sim</a>
+    <a class="hud-btn" href="./dashboard.html">Dashboard</a>
+  </nav>
+
+  <!-- Left Stack Wrapper: Guarantees Top-Left Preset Panel & Bottom-Left Telemetry Panel Never Overlap -->
+  <div id="left-hud-stack">
+    <!-- Top-Left Preset & Formula Panel -->
+    <div id="controls-panel" class="panel">
+      <div class="header-row">
+        <h1>Electrostatic Atom (building on Langmuir)</h1>
+      </div>
+      <p class="subtitle">
+        Electrons are stationary. For ground state, v = 0. &middot; <a href="https://github.com/sahil5d/atomelectrostaticlangmuir" target="_blank" rel="noopener">Code</a>
+      </p>
+
+      <div class="formula-accordion" id="formula-accordion">
+        <button type="button" class="formula-summary" id="btn-formula-toggle" aria-expanded="false" title="Click to expand or collapse All-Particle Energy Expression">
+          <span class="formula-summary-text">3D Static Relaxation (<b>F</b><sub>k</sub> = &minus;&nabla;<sub><b>r</b><sub>k</sub></sub> E = <b>0</b>)</span>
+          <span class="formula-summary-chevron" id="formula-chevron">Formula &#9662;</span>
+        </button>
+        <div class="formula-full" id="formula-full" hidden>
+          <div class="formula-full-equation">
+            <div class="formula-full-label">All-Particle Energy Expression (1 Master Formula &middot; 0 Helper Functions)</div>
+            $$E = \sum_{1 \le a < b \le M} U_{ab}$$
+            $$U_{ab} = \underbrace{\frac{k_e\, q_a q_b}{d_{ab}}}_{\text{Coulomb}} \;+\; \begin{cases}
+              \displaystyle \overbrace{\frac{3}{16}\frac{k_e\, q_a q_b}{d_{ab}}\left(\frac{2 - \cos^2(\theta_{ab}/2)}{f_a\, f_b} - 1\right)}^{\text{Angular \& Shell Screening}} & \quad \text{if } q_a q_b > 0 \\[22pt]
+              \displaystyle \underbrace{\frac{f_a^2 (k_e e^2)^2}{2 \alpha^2 \mu_{ab} c^2 d_{ab}^2}}_{\text{Langmuir Repulsion}} & \quad \text{if } q_a q_b < 0
+            \end{cases}$$
+          </div>
+          <div class="formula-full-specs">
+            <div class="formula-spec-item">
+              <div class="formula-spec-title">Emergent Shell \(f_a\) <span class="formula-spec-sub">Quantizes to \(1, 2\) at \(\mathbf{F}_a = \mathbf{0}\)</span></div>
+              <div class="formula-spec-math">\(\displaystyle f_a = 1 + \tanh\!\left(2 \sum_{c \ne a} \frac{r_a^4}{r_a^4 + r_c^4}\cos^2\!\left(\frac{\theta_{ac}}{2}\right)\right)\)</div>
+            </div>
+            <div class="formula-spec-item">
+              <div class="formula-spec-title">Definitions <span class="formula-spec-sub">Pair Geometry &amp; Reduced Mass</span></div>
+              <div class="formula-spec-math">\(\displaystyle d_{ab} = |\mathbf{r}_a - \mathbf{r}_b|, \qquad r_a = |\mathbf{r}_a - \mathbf{r}_{\text{nuc}}|, \qquad \cos\theta_{ac} = \hat{\mathbf{r}}_a \cdot \hat{\mathbf{r}}_c, \qquad \mu_{ab} = \frac{m_a m_b}{m_a + m_b}\)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title" style="margin-top:0;">Elements Z = 1&ndash;6 &amp; Ion Presets</div>
+      <div id="presets-atom" class="segmented">
+        <button class="preset-btn" data-preset="h-1e-drop">Hydrogen H (Z=1, 1e)</button>
+        <button class="preset-btn" data-preset="he-2e-drop">Helium He (Z=2, 2e)</button>
+        <button class="preset-btn" data-preset="li-2e-drop">Lithium Li<sup>+</sup> (Z=3, 2e)</button>
+        <button class="preset-btn" data-preset="li-3e-drop">Lithium Li (Z=3, 3e)</button>
+        <button class="preset-btn" data-preset="be-3e-drop">Beryllium Be<sup>+</sup> (Z=4, 3e)</button>
+        <button class="preset-btn" data-preset="be-4e-drop">Beryllium Be (Z=4, 4e)</button>
+        <button class="preset-btn" data-preset="b-5e-drop">Boron B (Z=5, 5e)</button>
+        <button class="preset-btn" data-preset="c-4e-drop">Carbon C<sup>2+</sup> (Z=6, 4e)</button>
+        <button class="preset-btn" data-preset="c-5e-drop">Carbon C<sup>+</sup> (Z=6, 5e)</button>
+        <button class="preset-btn active" data-preset="c-6e-drop">Carbon C (Z=6, 6e) Tetra</button>
+      </div>
+    </div>
+
+    <!-- Bottom-Left Live Telemetry Panel -->
+    <div id="telemetry-panel" class="panel">
+      <div class="section-title" style="margin-top:0;">Live 3D Telemetry</div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Sim Total Energy E</div>
+          <div class="stat-value accent" id="stat-e">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Lab Expected Energy</div>
+          <div class="stat-value" id="stat-elab">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Energy Error</div>
+          <div class="stat-value accent" id="stat-err">—</div>
+        </div>
+        <div class="stat-card" id="card-angles">
+          <div class="stat-label" id="label-angles">Valence Angles</div>
+          <div class="stat-value" id="stat-angles">—</div>
+        </div>
+        <div class="stat-card span-two" id="card-rout">
+          <div class="stat-label" id="label-rout">r Emergent Shells (f)</div>
+          <div class="stat-value shell-list-val" id="stat-rout">—</div>
+        </div>
+      </div>
+
+      <div class="section-title">Energy Convergence E(t) vs Lab Target</div>
+      <canvas id="plot-canvas" width="310" height="142"></canvas>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Shortcuts + Sliders, Options & Legend HUD -->
+  <div id="bottom-right-wrap">
+    <div id="shortcuts-bar" aria-label="Keyboard Shortcuts">
+      <span class="shortcut-pair">Hide <kbd class="keycap">H</kbd></span>
+    </div>
+
+    <div id="settings-panel" class="panel" aria-label="Simulation Parameters and Options">
+      <div class="section-title" style="margin-top:0;">Parameters &amp; Scene Controls</div>
+
+      <div class="control" id="ctrl-z" title="Scroll wheel, type, or drag to adjust Nuclear Charge Z (1–6)">
+        <div class="control-header">
+          <span>Nuclear Charge Z (1&ndash;6)</span>
+          <span class="damp-presets">
+            <span class="control-val" id="val-z">Carbon (C)</span>
+            <input id="num-z" class="num-scroll-input" type="number" min="1" max="6" step="1" value="6" aria-label="Nuclear Charge Z" />
+          </span>
+        </div>
+        <input id="slider-z" type="range" min="1" max="6" step="1" value="6" />
+      </div>
+
+      <div class="control" id="ctrl-ne" title="Scroll wheel, click -1e/+1e, or drag to adjust Electron Count Ne (1–6)">
+        <div class="control-header">
+          <span>Electron Count N<sub>e</sub> (1&ndash;6)</span>
+          <span class="damp-presets">
+            <button type="button" class="mini-btn" id="btn-ne-minus" title="Ionize 1 outermost electron live (-1e)">&minus;1e</button>
+            <button type="button" class="mini-btn" id="btn-ne-plus" title="Drop 1 additional electron live (+1e)">+1e</button>
+            <input id="num-ne" class="num-scroll-input" type="number" min="1" max="6" step="1" value="6" aria-label="Electron Count Ne" />
+          </span>
+        </div>
+        <input id="slider-ne" type="range" min="1" max="6" step="1" value="6" />
+      </div>
+
+      <div class="control">
+        <div class="control-header">
+          <span>Drop Radius</span>
+          <span class="control-val" id="val-r0">2.60 a<sub>0</sub></span>
+        </div>
+        <input id="slider-r0" type="range" min="1.20" max="4.20" step="0.10" value="2.60" />
+      </div>
+
+      <div class="control">
+        <div class="control-header" style="margin-bottom:0;">
+          <span>Relaxation Mode</span>
+          <span class="damp-presets">
+            <button type="button" class="mini-btn active" id="btn-damp-bounce" title="Multiply velocity by 0.97 per step (elastic underdamped bouncing)">.97 Bounce</button>
+            <button type="button" class="mini-btn" id="btn-damp-fast" title="FIRE critical damping (0.85 + zero velocity on uphill overshoot)">.85 FIRE</button>
+          </span>
+        </div>
+      </div>
+
+      <div class="control">
+        <div class="control-header">
+          <span>Time Step &Delta;t (Attoseconds)</span>
+          <span class="control-val" id="val-speed">4.7 as/f</span>
+        </div>
+        <input id="slider-speed" type="range" min="1.0" max="15.0" step="0.5" value="4.7" />
+      </div>
+
+      <div class="switches-grid">
+        <label class="switch-row" id="row-show-shells">
+          <span>Pointillist shells</span>
+          <input id="chk-show-shells" type="checkbox" checked />
+        </label>
+        <label class="switch-row" id="row-show-bonds">
+          <span id="label-show-bonds">Inspector</span>
+          <input id="chk-show-bonds" type="checkbox" />
+        </label>
+        <label class="switch-row">
+          <span>Auto-rotate</span>
+          <input id="chk-autorotate" type="checkbox" />
+        </label>
+        <label class="switch-row">
+          <span>10<sup>&minus;11</sup> m cube</span>
+          <input id="chk-show-cube" type="checkbox" />
+        </label>
+      </div>
+
+      <div class="legend-strip">
+        <div class="legend-item" id="legend-nucleon-item">
+          <span class="dot" style="background:#ffffff;width:4px;height:4px;"></span>Nucleon
+        </div>
+        <div class="legend-item">
+          <span class="dot" style="background:#ffffff;width:8px;height:8px;"></span><span id="legend-elec-label">Electron</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Center Music-Player Style Playback HUD -->
+  <div id="player-hud" role="toolbar" aria-label="Simulation Playback Controls">
+    <div class="player-main-row">
+      <button id="btn-reset" class="hud-btn" title="Drop Electrons">Drop</button>
+      <button id="btn-play" class="hud-btn primary" title="Play or Pause Evolution (Space)">
+        <svg class="btn-icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><rect x="2" y="1.5" width="2.8" height="9" rx="0.7" fill="currentColor"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.7" fill="currentColor"/></svg>
+        <span>Pause</span>
+        <kbd class="keycap-inline">Space</kbd>
+      </button>
+      <button id="btn-step" class="hud-btn" title="Advance Single Physics Step">
+        <svg class="btn-icon" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M1.5 2L7.8 6L1.5 10V2Z" fill="currentColor"/><rect x="8.8" y="2" width="1.8" height="8" rx="0.5" fill="currentColor"/></svg>
+        <span>Step</span>
+      </button>
+      <div class="hud-divider"></div>
+      <div id="hud-step" class="hud-counter">0 as</div>
+    </div>
+  </div>
+
+  <script src="three-0.187.0.min.js"></script>
+  <script src="three-OrbitControls-0.187.0.min.js"></script>
+  <script src="lib.js"></script>
+  <script src="lib_calc.js"></script>
+  <script src="lib_stats.js"></script>
+  <script src="lib_sim.js"></script>
+  <script src="lib_scene.js"></script>
+  <script src="lib_hud.js"></script>
+  <script>
+    async function main() {
+      let stepOnce = false;
+
+      initHUD(() => {
+        stepOnce = true;
+      });
+
+      resetSim();
+      updateBadge();
+
+      const { renderer } = await initScene(ui.container);
+
+      renderer.setAnimationLoop(() => {
+        if (config.running || stepOnce) {
+          stepOnce = false;
+          stepPhysics();
+        }
+
+        updateScene();
+        updateTelemetry();
+        drawPlot();
+      });
+    }
+
+    main();
+  </script>
+</body>
+</html>
