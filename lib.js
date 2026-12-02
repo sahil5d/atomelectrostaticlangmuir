@@ -17,10 +17,10 @@ const JOULE_TO_EV = 1.0 / E_CHARGE; // ~6.241509074e18 eV/J
 const PLANCK_H = 6.62607015e-34;    // J*s
 const HBAR = PLANCK_H / (2 * Math.PI);
 
-// Standard isotope nucleon numbers A for Z = 1..6
-const NUCLEON_COUNT = [null, 1, 4, 7, 9, 11, 12];
+// Standard isotope nucleon numbers A for Z = 1..7
+const NUCLEON_COUNT = [null, 1, 4, 7, 9, 11, 12, 14];
 
-const ELEMENT_SYMBOLS = [null, "H", "He", "Li", "Be", "B", "C"];
+const ELEMENT_SYMBOLS = [null, "H", "He", "Li", "Be", "B", "C", "N"];
 
 const ELEMENT_NAMES = [
   null,
@@ -30,9 +30,10 @@ const ELEMENT_NAMES = [
   "Beryllium",
   "Boron",
   "Carbon",
+  "Nitrogen",
 ];
 
-// Experimental total binding energies in eV for Z = 1..6: ELEMENT_ENERGIES_EV[Z][Ne]
+// Experimental total binding energies in eV for Z = 1..7: ELEMENT_ENERGIES_EV[Z][Ne]
 const ELEMENT_ENERGIES_EV = [
   null,
   [null, -13.598434], // H (Z=1)
@@ -41,6 +42,7 @@ const ELEMENT_ENERGIES_EV = [
   [null, -217.719, -371.61, -389.82, -399.149], // Be (Z=4)
   [null, -340.226, -599.60, -637.53, -662.68, -670.981], // B (Z=5)
   [null, -489.993, -882.08, -946.57, -994.46, -1018.84, -1030.108], // C (Z=6)
+  [null, -667.046, -1219.11, -1317.00, -1394.47, -1441.92, -1471.52, -1486.058], // N (Z=7)
 ];
 
 function calcDeVriesGammaSq(invAlpha, terms = 12) {

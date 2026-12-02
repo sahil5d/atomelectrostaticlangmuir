@@ -10,6 +10,7 @@ const ELEMENT_CONFIGS_LIGHT = [
   "2e (Shell 1) + 2e Linear Pair (Shell 2)",
   "2e (Shell 1) + 3e Trigonal Planar (Shell 2)",
   "2e (Shell 1) + 4e Regular Tetrahedron (Shell 2)",
+  "2e (Shell 1) + 5e Trigonal Bipyramid (Shell 2)",
 ];
 
 const atomSolveCache = new Map();
@@ -58,6 +59,7 @@ function describeEquilibriumGeometry(Ne, pos, state) {
   if (Ne === 4) return `2 (Shell 1) + 2 (Shell 2) Linear (${avgDeg.toFixed(1)}\u00b0)`;
   if (Ne === 5) return `2 (Shell 1) + 3 (Shell 2) Trigonal (${avgDeg.toFixed(1)}\u00b0)`;
   if (Ne === 6) return `2 (Shell 1) + 4 (Shell 2) Tetrahedron (${avgDeg.toFixed(2)}\u00b0)`;
+  if (Ne === 7) return `2 (Shell 1) + 5 (Shell 2) Bipyramid (${avgDeg.toFixed(1)}\u00b0)`;
   return `${avgDeg.toFixed(1)}\u00b0`;
 }
 
@@ -221,7 +223,7 @@ function renderDashboard() {
   const elementsContainer = document.getElementById("elements-container");
   if (elementsContainer) {
     let sectionsHtml = "";
-    for (let Z = 1; Z <= 6; Z++) {
+    for (let Z = 1; Z <= 7; Z++) {
       sectionsHtml += buildSingleElementCardHtml(Z);
     }
     elementsContainer.innerHTML = sectionsHtml;

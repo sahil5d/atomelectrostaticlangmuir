@@ -48,9 +48,9 @@ def eval_energy_ev(Z, pos):
     return total_joules / E_CHARGE
 
 
-def drop_and_relax_3d(nprotons, nelectrons=None):
-    Z = max(1, min(6, round(nprotons)))
-    N = max(1, min(6, round(Z if nelectrons is None else nelectrons)))
+def drop_and_relax_3d(Z, N=None):
+    if N is None:
+        N = Z
     scale_m = 5e-11
     pos = [
         [(random.random() - 0.5) * (0.8 + 0.5 * i) * scale_m for _ in range(3)]
@@ -88,5 +88,5 @@ if __name__ == "__main__":
         ne_arg = int(sys.argv[2]) if len(sys.argv) > 2 else z_arg
         print(drop_and_relax_3d(z_arg, ne_arg))
     else:
-        for z in range(1, 7):
+        for z in range(1, 8):
             print(f"Z={z} ({z}e): {drop_and_relax_3d(z):.2f} eV")

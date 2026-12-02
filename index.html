@@ -59,7 +59,7 @@
         </div>
       </div>
 
-      <div class="section-title" style="margin-top:0;">Elements Z = 1&ndash;6 &amp; Ion Presets</div>
+      <div class="section-title" style="margin-top:0;">Elements Z = 1&ndash;7 &amp; Ion Presets</div>
       <div id="presets-atom" class="segmented">
         <button class="preset-btn" data-preset="h-1e-drop">Hydrogen H (Z=1, 1e)</button>
         <button class="preset-btn" data-preset="he-2e-drop">Helium He (Z=2, 2e)</button>
@@ -68,9 +68,9 @@
         <button class="preset-btn" data-preset="be-3e-drop">Beryllium Be<sup>+</sup> (Z=4, 3e)</button>
         <button class="preset-btn" data-preset="be-4e-drop">Beryllium Be (Z=4, 4e)</button>
         <button class="preset-btn" data-preset="b-5e-drop">Boron B (Z=5, 5e)</button>
-        <button class="preset-btn" data-preset="c-4e-drop">Carbon C<sup>2+</sup> (Z=6, 4e)</button>
         <button class="preset-btn" data-preset="c-5e-drop">Carbon C<sup>+</sup> (Z=6, 5e)</button>
         <button class="preset-btn active" data-preset="c-6e-drop">Carbon C (Z=6, 6e) Tetra</button>
+        <button class="preset-btn" data-preset="n-7e-drop">Nitrogen N (Z=7, 7e) 3+2</button>
       </div>
     </div>
 
@@ -114,27 +114,27 @@
     <div id="settings-panel" class="panel" aria-label="Simulation Parameters and Options">
       <div class="section-title" style="margin-top:0;">Parameters &amp; Scene Controls</div>
 
-      <div class="control" id="ctrl-z" title="Scroll wheel, type, or drag to adjust Nuclear Charge Z (1–6)">
+      <div class="control" id="ctrl-z" title="Scroll wheel, type, or drag to adjust Nuclear Charge Z (1–7)">
         <div class="control-header">
-          <span>Nuclear Charge Z (1&ndash;6)</span>
+          <span>Nuclear Charge Z (1&ndash;7)</span>
           <span class="damp-presets">
             <span class="control-val" id="val-z">Carbon (C)</span>
-            <input id="num-z" class="num-scroll-input" type="number" min="1" max="6" step="1" value="6" aria-label="Nuclear Charge Z" />
+            <input id="num-z" class="num-scroll-input" type="number" min="1" max="7" step="1" value="6" aria-label="Nuclear Charge Z" />
           </span>
         </div>
-        <input id="slider-z" type="range" min="1" max="6" step="1" value="6" />
+        <input id="slider-z" type="range" min="1" max="7" step="1" value="6" />
       </div>
 
-      <div class="control" id="ctrl-ne" title="Scroll wheel, click -1e/+1e, or drag to adjust Electron Count Ne (1–6)">
+      <div class="control" id="ctrl-ne" title="Scroll wheel, click -1e/+1e, or drag to adjust Electron Count Ne (1–7)">
         <div class="control-header">
-          <span>Electron Count N<sub>e</sub> (1&ndash;6)</span>
+          <span>Electron Count N<sub>e</sub> (1&ndash;7)</span>
           <span class="damp-presets">
             <button type="button" class="mini-btn" id="btn-ne-minus" title="Ionize 1 outermost electron live (-1e)">&minus;1e</button>
             <button type="button" class="mini-btn" id="btn-ne-plus" title="Drop 1 additional electron live (+1e)">+1e</button>
-            <input id="num-ne" class="num-scroll-input" type="number" min="1" max="6" step="1" value="6" aria-label="Electron Count Ne" />
+            <input id="num-ne" class="num-scroll-input" type="number" min="1" max="7" step="1" value="6" aria-label="Electron Count Ne" />
           </span>
         </div>
-        <input id="slider-ne" type="range" min="1" max="6" step="1" value="6" />
+        <input id="slider-ne" type="range" min="1" max="7" step="1" value="6" />
       </div>
 
       <div class="control">

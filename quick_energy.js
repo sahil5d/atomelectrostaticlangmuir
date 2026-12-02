@@ -31,9 +31,7 @@ function eval_energy_ev(Z, pos) {
   return totalJoules / E_CHARGE;
 }
 
-function drop_and_relax_3d(nprotons, nelectrons = nprotons) {
-  const Z = Math.max(1, Math.min(6, Math.round(nprotons)));
-  const N = Math.max(1, Math.min(6, Math.round(nelectrons)));
+function drop_and_relax_3d(Z, N = Z) {
   const scale_m = 5e-11;
   const pos = Array.from({ length: N }, (_, i) => [0, 1, 2].map(() => (Math.random() - 0.5) * (0.8 + 0.5 * i) * scale_m));
   const vel = Array.from({ length: N }, () => [0, 0, 0]);
@@ -64,5 +62,5 @@ function drop_and_relax_3d(nprotons, nelectrons = nprotons) {
 
 if (typeof process !== "undefined" && process.argv) {
   if (process.argv[2]) console.log(drop_and_relax_3d(+process.argv[2], +(process.argv[3] ?? process.argv[2])));
-  else [1, 2, 3, 4, 5, 6].forEach((z) => console.log(`Z=${z} (${z}e): ${drop_and_relax_3d(z).toFixed(2)} eV`));
+  else [1, 2, 3, 4, 5, 6, 7].forEach((z) => console.log(`Z=${z} (${z}e): ${drop_and_relax_3d(z).toFixed(2)} eV`));
 }

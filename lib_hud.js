@@ -52,6 +52,7 @@ const PRESET_CONFIGS = {
   "c-4e-drop":  { Z: 6, Ne: 4, r0: 2.4 },
   "c-5e-drop":  { Z: 6, Ne: 5, r0: 2.5 },
   "c-6e-drop":  { Z: 6, Ne: 6, r0: 2.6 },
+  "n-7e-drop":  { Z: 7, Ne: 7, r0: 2.4 },
 };
 
 const plotCtx = ui.plotCanvas.getContext("2d");
@@ -108,10 +109,10 @@ function loadHudState() {
     if (raw) {
       const saved = JSON.parse(raw);
       if (saved && typeof saved === "object") {
-        if (typeof saved.Z === "number" && saved.Z >= 1 && saved.Z <= 6) {
+        if (typeof saved.Z === "number" && saved.Z >= 1 && saved.Z <= 7) {
           config.Z = saved.Z;
         }
-        if (typeof saved.Ne === "number" && saved.Ne >= 1 && saved.Ne <= 6) {
+        if (typeof saved.Ne === "number" && saved.Ne >= 1 && saved.Ne <= 7) {
           config.Ne = saved.Ne;
         }
         config.isPositronium = Boolean(saved.isPositronium);
@@ -167,8 +168,8 @@ function loadHudState() {
       });
       window.history.replaceState({}, "", window.location.pathname);
     } else if (params.has("z") && params.has("ne")) {
-      const qZ = Math.max(1, Math.min(6, parseInt(params.get("z"), 10) || 6));
-      const qNe = Math.max(1, Math.min(6, parseInt(params.get("ne"), 10) || qZ));
+      const qZ = Math.max(1, Math.min(7, parseInt(params.get("z"), 10) || 6));
+      const qNe = Math.max(1, Math.min(7, parseInt(params.get("ne"), 10) || qZ));
       config.Z = qZ;
       config.Ne = qNe;
       config.isPositronium = false;
@@ -462,7 +463,7 @@ function initHUD(onStepOnce) {
   });
 
   function applyAtomZ(newZ) {
-    const clampedZ = Math.max(1, Math.min(6, parseInt(newZ, 10) || 6));
+    const clampedZ = Math.max(1, Math.min(7, parseInt(newZ, 10) || 6));
     pauseSimulation();
     config.Z = clampedZ;
     config.isPositronium = false;
@@ -473,7 +474,7 @@ function initHUD(onStepOnce) {
   }
 
   function applyAtomNe(newNe) {
-    const clampedNe = Math.max(1, Math.min(6, parseInt(newNe, 10) || 1));
+    const clampedNe = Math.max(1, Math.min(7, parseInt(newNe, 10) || 1));
     pauseSimulation();
     config.Ne = clampedNe;
     config.isPositronium = false;

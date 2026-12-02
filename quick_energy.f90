@@ -67,14 +67,12 @@ contains
     eval_energy_ev = total_joules / E_CHARGE
   end function eval_energy_ev
 
-  real(dp) function drop_and_relax_3d(nprotons, nelectrons)
-    integer, intent(in) :: nprotons, nelectrons
-    integer :: Z, N, i, d, step
+  real(dp) function drop_and_relax_3d(Z, N)
+    integer, intent(in) :: Z, N
+    integer :: i, d, step
     real(dp), allocatable :: pos(:, :), vel(:, :), forces(:, :)
     real(dp) :: scale_m, eps, e0, ri, step_scale, damp, u(3)
 
-    Z = max(1, min(6, nprotons))
-    N = max(1, min(6, nelectrons))
     allocate(pos(3, N), vel(3, N), forces(3, N))
     scale_m = 5.0d-11
     eps = 1.0d-18
@@ -133,7 +131,7 @@ program main
     end if
     write(*, '(F12.4)') drop_and_relax_3d(z, ne)
   else
-    do z = 1, 6
+    do z = 1, 7
       write(*, '("Z=", I1, " (", I1, "e): ", F9.2, " eV")') z, z, drop_and_relax_3d(z, z)
     end do
   end if

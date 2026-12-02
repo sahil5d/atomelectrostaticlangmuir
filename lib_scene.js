@@ -21,7 +21,7 @@ const sceneState = {
   pointerY: -1000,
   pointerInside: false,
   shellFade: 0.0,
-  MAX_ELEC: 6,
+  MAX_ELEC: 7,
 };
 
 function createPointillistShell(colorHex, dotOpacityBase) {

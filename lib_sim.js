@@ -66,7 +66,7 @@ function createDroppedPositions(Ne, rBase = 2.2, seed = 16) {
 }
 
 function stepIonizeOrAddElectron(deltaNe) {
-  const targetNe = Math.max(1, Math.min(6, config.Ne + deltaNe));
+  const targetNe = Math.max(1, config.Ne + deltaNe);
   if (targetNe === config.Ne) return;
 
   if (targetNe < config.Ne) {
